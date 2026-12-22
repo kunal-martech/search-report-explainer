@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Search Report Explainer</title>
+<meta name="description" content="Upload two Google Search Console exports and get a plain-English summary of what changed. Runs in your browser.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <h1>Search Report Explainer</h1>
+  <p class="lead">Upload two Google Search Console exports (this period and the previous one). Get a plain-English summary you can send to a client or your boss.</p>
+  <p class="privacy">Runs entirely in your browser. Your data is never uploaded.</p>
+</header>
+
+<main id="main">
+  <section aria-labelledby="inputs-h" class="card">
+    <h2 id="inputs-h">1. Add your exports</h2>
+    <p class="hint">In Search Console: Performance, Search results, set the date range, Export, Download CSV. You get a ZIP. Drop the ZIP here, or paste the Queries and Pages tables. Do it once for the current period and once for the previous period.</p>
+    <div class="periods">
+      <fieldset class="period">
+        <legend>Current period</legend>
+        <label for="cur-files">ZIP or CSV files</label>
+        <input type="file" id="cur-files" accept=".csv,.zip,.tsv,.txt" multiple>
+        <p class="file-list" id="cur-files-list" aria-live="polite"></p>
+        <label for="cur-queries">Or paste Queries table</label>
+        <textarea id="cur-queries" rows="5" spellcheck="false" placeholder="Top queries, Clicks, Impressions, CTR, Position"></textarea>
+        <label for="cur-pages">Or paste Pages table</label>
+        <textarea id="cur-pages" rows="5" spellcheck="false" placeholder="Top pages, Clicks, Impressions, CTR, Position"></textarea>
+      </fieldset>
+      <fieldset class="period">
+        <legend>Previous period</legend>
+        <label for="prev-files">ZIP or CSV files</label>
+        <input type="file" id="prev-files" accept=".csv,.zip,.tsv,.txt" multiple>
+        <p class="file-list" id="prev-files-list" aria-live="polite"></p>
+        <label for="prev-queries">Or paste Queries table</label>
+        <textarea id="prev-queries" rows="5" spellcheck="false" placeholder="Top queries, Clicks, Impressions, CTR, Position"></textarea>
+        <label for="prev-pages">Or paste Pages table</label>
+        <textarea id="prev-pages" rows="5" spellcheck="false" placeholder="Top pages, Clicks, Impressions, CTR, Position"></textarea>
+      </fieldset>
+    </div>
+    <div class="actions">
+      <button type="button" id="explain-btn" class="primary">Explain my report</button>
+      <button type="button" id="sample-btn">Try sample data</button>
+      <button type="button" id="clear-btn">Clear</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p id="error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section id="results" aria-labelledby="results-h" class="card" hidden>
+    <h2 id="results-h" tabindex="-1">2. Your report</h2>
+    <div class="actions">
+      <button type="button" id="copy-btn">Copy summary</button>
+      <button type="button" id="md-btn">Download .md</button>
+      <button type="button" id="csv-btn">Download .csv</button>
+      <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+    </div>
+    <div id="summary" class="summary"></div>
+    <div id="totals" class="totals" aria-label="Headline totals"></div>
+    <div id="caveats-box" class="notice" hidden>
+      <h3>Read this first</h3>
+      <ul id="caveats"></ul>
+    </div>
+    <div id="warnings-box" class="notice" hidden>
+      <h3>Data warnings</h3>
+      <ul id="warnings"></ul>
+    </div>
+    <p id="ctr-note" class="note" hidden></p>
+    <div id="tables"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Privacy: your data is processed in your browser and never uploaded. No analytics, no cookies.</p>
+  <p>MIT licensed. Built with AI coding assistance. <a href="https://github.com/kunal-martech/search-report-explainer">Source on GitHub</a></p>
+</footer>
+<textarea id="copy-fallback" class="visually-hidden" aria-hidden="true" tabindex="-1" readonly></textarea>
+<script src="./report.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

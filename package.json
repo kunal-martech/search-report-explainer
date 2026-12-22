@@ -1,0 +1,12 @@
+{
+  "name": "search-report-explainer",
+  "version": "0.1.0",
+  "description": "Turn two Search Console performance exports into a plain-English report. No dependencies.",
+  "private": true,
+  "license": "MIT",
+  "author": "Kunal Yadav",
+  "main": "report.js",
+  "bin": { "search-report-explainer": "cli.js" },
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test", "bench": "node scripts/bench.js" }
+}
