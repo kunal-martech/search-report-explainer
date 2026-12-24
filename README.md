@@ -67,6 +67,8 @@ Performance: building a full report from 1,000 queries and 1,000 pages per perio
 
 Your data is processed in your browser and never uploaded. No analytics, no cookies.
 
+Product decisions and trade-offs: [docs/decisions.md](docs/decisions.md).
+
 ## Licence
 
 MIT. See LICENSE.
