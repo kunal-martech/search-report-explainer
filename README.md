@@ -8,6 +8,10 @@ Search Console shows numbers, not explanations. Every month you compare two date
 
 Live demo: https://kunal-martech.github.io/search-report-explainer/
 
+![Search Report Explainer showing sample results](docs/screenshot.png)
+
+*Sample data. Runs entirely in your browser.*
+
 ## How to export from Search Console
 
 1. Open Search Console and go to Performance, then Search results.
